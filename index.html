@@ -100,5 +100,1138 @@
     .status-dot {
       width: 8px;
       height: 8px;
-      border-radius
+      border-radius: 50%;
+      background: #64748b;
+    }
+
+    .status-pill.live {
+      background: rgba(83, 252, 24, 0.12);
+      border-color: rgba(83, 252, 24, 0.35);
+      color: #86efac;
+    }
+
+    .status-pill.live .status-dot {
+      background: #53fc18;
+      box-shadow: 0 0 10px #53fc18;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.25); }
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .avatar-wrap {
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #22d3ee, #2563eb);
+      box-shadow: 0 0 34px rgba(34, 211, 238, 0.35);
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #090d16;
+      display: block;
+    }
+
+    .hero h1 {
+      font-size: 2.45rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 410px;
+      margin: 0 auto 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    /* Section Headers */
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section-head {
+      margin-bottom: 14px;
+    }
+
+    .section-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .section-title-row h2 {
+      font-size: 1.55rem;
+      font-weight: 900;
+    }
+
+    .section-en {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: rgba(148, 163, 184, 0.55);
+      text-transform: uppercase;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      margin-top: 2px;
+    }
+
+    /* Social Links */
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .link-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .link-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .link-title {
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .link-handle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+    }
+
+    /* Games Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .game-card {
+      position: relative;
+      border-radius: 18px;
+      padding: 18px 16px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .game-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #fff;
+    }
+
+    .game-meta {
+      text-align: right;
+    }
+
+    .game-name {
+      font-weight: 900;
+      font-size: 1.04rem;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+
+    .game-genre {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* Clips Section */
+    .all-clips-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(83, 252, 24, 0.08);
+      border: 1px solid rgba(83, 252, 24, 0.25);
+      color: #86efac;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      transition: background 0.2s ease;
+    }
+
+    .all-clips-btn:hover {
+      background: rgba(83, 252, 24, 0.14);
+    }
+
+    .clips-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .clip-card {
+      display: block;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .clip-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .clip-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #060b19;
+      overflow: hidden;
+    }
+
+    .clip-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .clip-duration {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.78);
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .clip-platform {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(83, 252, 24, 0.18);
+      border: 1px solid rgba(83, 252, 24, 0.45);
+      color: #53fc18;
+      padding: 2px 9px;
+      border-radius: 7px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .clip-play {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .clip-body {
+      padding: 12px 15px;
+    }
+
+    .clip-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin-bottom: 3px;
+    }
+
+    .clip-stats {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Community Cards */
+    .online-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.85rem;
+      color: #86efac;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .online-status span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .community-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .comm-card {
+      display: block;
+      padding: 22px 20px;
+      border-radius: 20px;
+      text-decoration: none;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.2s ease;
+    }
+
+    .comm-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .comm-discord {
+      background: linear-gradient(135deg, #4f46e5 0%, #5865F2 100%);
+      box-shadow: 0 10px 28px rgba(88, 101, 242, 0.3);
+    }
+
+    .comm-support {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(30, 27, 24, 0.65) 100%);
+      border-color: rgba(245, 158, 11, 0.28);
+    }
+
+    .comm-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.12);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .comm-card h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .comm-card p {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    /* Team & VIPs Section */
+    .role-tabs {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .role-tab {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .role-tab:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+    }
+
+    .role-tab.active {
+      background: rgba(37, 99, 235, 0.28);
+      border-color: rgba(59, 130, 246, 0.6);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .member-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      overflow: hidden;
+    }
+
+    .member-card:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .member-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(6, 182, 212, 0.15);
+      border: 1.5px solid rgba(6, 182, 212, 0.4);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: #67e8f9;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .member-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .member-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .member-name {
+      font-weight: 800;
+      font-size: 0.86rem;
+      direction: ltr;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .member-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .role-chip {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+      line-height: 1.4;
+    }
+
+    .chip-supporter {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .chip-mod {
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .chip-founder {
+      background: rgba(168, 85, 247, 0.18);
+      color: #c084fc;
+      border: 1px solid rgba(168, 85, 247, 0.38);
+    }
+
+    .chip-vip {
+      background: rgba(250, 204, 21, 0.14);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.32);
+    }
+
+    .chip-og {
+      background: rgba(83, 252, 24, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(83, 252, 24, 0.32);
+    }
+
+    /* Rules Section */
+    .rules-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 22px;
+      padding: 24px 18px;
+      backdrop-filter: blur(16px);
+    }
+
+    .rules-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .rules-header h2 {
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .rules-header p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 11px 13px;
+      border-radius: 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .rule-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(37, 99, 235, 0.25);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #60a5fa;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .rules-footer-pill {
+      text-align: center;
+      padding: 11px;
+      border-radius: 12px;
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      color: #93c5fd;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      padding-top: 10px;
+    }
+
+    footer .sub-date {
+      font-size: 0.72rem;
+      opacity: 0.65;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <img id="navAvatar" src="" alt="zlxvn">
+        </div>
+        <span>zlxvn</span>
+      </div>
+      <div class="status-pill" id="liveStatusPill">
+        <span class="status-dot"></span>
+        <span id="liveStatusText">أوفلاين حالياً</span>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="avatar-wrap">
+        <img id="heroAvatar" src="" alt="zlxvn">
+      </div>
+      <h1>zlxvn</h1>
+      <p>اهلا انا زياد .. ستريمر صاعد هدفي أسعدك و أبث العاب منوعة حياكم الله جميعاً . تشرفوني بالفولو</p>
+      <div class="hero-actions">
+        <a href="https://kick.com/zlxvn" target="_blank" class="btn btn-primary">قناتي على Kick</a>
+        <a href="https://creators.sa/zlxvn" target="_blank" class="btn btn-secondary">💛 ادعمني</a>
+      </div>
+    </section>
+
+    <!-- Social Links -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-title-row">
+          <h2>حساباتي</h2>
+          <span class="section-en">LINKS</span>
+        </div>
+        <p class="section-sub">اضغط على أي حساب ويفتح لك مباشرة</p>
+      </div>
+      <div class="links-list" id="linksContainer"></div>
+    </section>
+
+    <!-- Games & Content -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-title-row">
+          <h2>وش ألعب</h2>
+          <span class="section-en">GAMES</span>
+        </div>
+        <p class="section-sub">الألعاب والفقرات اللي تشوفها في بثوثي</p>
+      </div>
+      <div class="games-grid" id="gamesContainer"></div>
+    </section>
+
+    <!-- Clips -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-title-row">
+          <h2>الكليبات</h2>
+          <span class="section-en">CLIPS</span>
+        </div>
+        <p class="section-sub">تتحدث لحالها من قناتي في Kick</p>
+      </div>
+      <a href="https://kick.com/zlxvn/clips" target="_blank" class="all-clips-btn">
+        <span>كل الكليبات على Kick</span>
+        <span>←</span>
+      </a>
+      <div class="clips-list" id="clipsContainer"></div>
+    </section>
+
+    <!-- Community -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-title-row">
+          <h2>انضم للمجتمع</h2>
+        </div>
+        <div class="online-status">
+          <span></span>
+          <div id="discordOnlineText">حياكم الله في سيرفر الديسكورد</div>
+        </div>
+      </div>
+
+      <div class="community-list">
+        <a href="https://discord.gg/ZD24742KuB" target="_blank" class="comm-card comm-discord">
+          <div class="comm-icon">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+          </div>
+          <h3>سيرفر الديسكورد</h3>
+          <p>حياكم الله بسيرفري · discord.gg/ZD24742KuB</p>
+        </a>
+
+        <a href="https://creators.sa/zlxvn" target="_blank" class="comm-card comm-support">
+          <div class="comm-icon" style="color: #fbbf24; font-size: 1.3rem;">💛</div>
+          <h3>ادعم البث</h3>
+          <p>كل دعم يفرق معي · creators.sa/zlxvn</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Team & VIPs -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-title-row">
+          <h2>طاقم وأبطال القناة</h2>
+          <span class="section-en">TEAM & VIPS</span>
+        </div>
+        <p class="section-sub">الداعمين، المشرفين، المؤسسين، كبار الشخصيات والمشتركين القدامى</p>
+      </div>
+
+      <div class="role-tabs" id="roleTabs">
+        <button class="role-tab active" data-filter="all">الكل</button>
+        <button class="role-tab" data-filter="supporter">💛 الداعمين</button>
+        <button class="role-tab" data-filter="mod">🔨 المشرفين</button>
+        <button class="role-tab" data-filter="founder">🏆 المؤسسين</button>
+        <button class="role-tab" data-filter="vip">👑 VIP</button>
+        <button class="role-tab" data-filter="og">⭐ القدامى</button>
+      </div>
+
+      <div class="members-grid" id="membersContainer"></div>
+    </section>
+
+    <!-- Rules -->
+    <section class="section">
+      <div class="rules-box">
+        <div class="rules-header">
+          <h2>القوانين</h2>
+          <p>يرجى قراءة القوانين قبل المشاركة</p>
+        </div>
+        <div class="rules-list" id="rulesContainer"></div>
+        <div class="rules-footer-pill">معاً نصنع مجتمعاً أفضل</div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div>zlxvn 2026 ©</div>
+      <div class="sub-date" id="footerDate"></div>
+    </footer>
+  </div>
+
+  <script>
+    // شعار zlxvn المخصص (Z سماوي على خلفية داكنة)
+    const Z_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+        <defs>
+          <radialGradient id="bg" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#22262e"/>
+            <stop offset="100%" stop-color="#11141a"/>
+          </radialGradient>
+          <linearGradient id="cyanGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#67e8f9"/>
+            <stop offset="50%" stop-color="#22d3ee"/>
+            <stop offset="100%" stop-color="#0284c7"/>
+          </linearGradient>
+        </defs>
+        <circle cx="100" cy="100" r="96" fill="url(#bg)"/>
+        <path d="M 62 72 Q 105 64 134 74 Q 112 96 86 112 Q 78 106 86 96 Q 100 86 110 79 Q 86 78 62 72 Z" fill="#374151"/>
+        <path d="M 66 112 C 62 128, 78 136, 102 130 C 122 125, 136 108, 144 86 C 146 80, 138 78, 135 84 C 127 103, 114 117, 96 121 C 82 124, 73 119, 75 111 Z" fill="url(#cyanGlow)"/>
+        <polygon points="88,83 102,83 93,93" fill="#22d3ee"/>
+      </svg>
+    `);
+
+    const CONFIG = {
+      kickUsername: "zlxvn",
+      discordServerId: "726062603176116295",
+
+      socials: [
+        {
+          title: "Kick",
+          handle: "kick.com/zlxvn",
+          url: "https://kick.com/zlxvn",
+          bg: "rgba(83, 252, 24, 0.14)",
+          color: "#53fc18",
+          icon: `<svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M4 3h5v6l4.5-6H19l-5.5 7.5L19.5 21H14l-5-6.5V21H4V3z"/></svg>`
+        },
+        {
+          title: "تيك توك",
+          handle: "@xd_jku",
+          url: "https://www.tiktok.com/@xd_jku",
+          bg: "rgba(255, 255, 255, 0.1)",
+          color: "#ffffff",
+          icon: `<svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`
+        },
+        {
+          title: "X",
+          handle: "@zlxvn7",
+          url: "https://x.com/zlxvn7",
+          bg: "rgba(255, 255, 255, 0.1)",
+          color: "#ffffff",
+          icon: `<svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`
+        },
+        {
+          title: "ديسكورد",
+          handle: "discord.gg/ZD24742KuB",
+          url: "https://discord.gg/ZD24742KuB",
+          bg: "rgba(88, 101, 242, 0.2)",
+          color: "#7289da",
+          icon: `<svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>`
+        }
+      ],
+
+      games: [
+        {
+          name: "قراند",
+          genre: "حياة واقعية · FiveM RP",
+          badge: "RP",
+          gradient: "linear-gradient(135deg, #065f46 0%, #064e3b 100%)"
+        },
+        {
+          name: "فيفا",
+          genre: "EA Sports FC وتحديات",
+          badge: "FC",
+          gradient: "linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)"
+        },
+        {
+          name: "ألعاب منوعة",
+          genre: "ضحك وتحديات وألعاب جماعية",
+          badge: "🎮",
+          gradient: "linear-gradient(135deg, #5b21b6 0%, #3b0764 100%)"
+        },
+        {
+          name: "استديو تحليلي",
+          genre: "تحليل ومناقشة أحداث قراند",
+          badge: "🎙️",
+          gradient: "linear-gradient(135deg, #0e7490 0%, #164e63 100%)"
+        }
+      ],
+
+      // قوائم طاقم وأبطال القناة
+      team: {
+        supporters: [
+          "NBA", "Mjeedwarg", "Haenmo", "F5R"
+        ],
+        mods: [
+          "yrs1122", "vArkoun", "iiiJoud", "1_imx", "Fashrw",
+          "az511az", "Haenmo", "OnlyTina", "Abdullah_Mainoo"
+        ],
+        founders: [
+          "F5_R", "axbw", "Mjeedwarg", "yat6", "Haenmo"
+        ],
+        vips: [
+          "Mjeedwarg", "yrs1122", "F5_R", "1_imx", "Fashrw", "iim7f",
+          "nba_nader", "GROHR_5", "az511az", "Haenmo", "yat6", "Abdullah4869"
+        ],
+        ogs: [
+          "1LODY", "Khalil4Gamer", "Sofyan7ob", "Fashrw",
+          "GROHR_5", "yat6", "l7amdab77", "srh_AlTuwaijri"
+        ]
+      },
+
+      rules: [
+        "احترام جميع الأعضاء وعدم الإساءة لأي شخص.",
+        "يمنع السبام أو تكرار الرسائل بشكل مزعج.",
+        "يمنع السب والشتم وخطاب الكراهية.",
+        "يمنع نشر أي محتوى غير لائق أو +18.",
+        "استخدم الرومات الصحيحة لكل موضوع.",
+        "يمنع الإعلان أو النشر بدون إذن من الإدارة.",
+        "الالتزام بتعليمات الإدارة والمشرفين.",
+        "حافظ على أجواء السيرفر الودية والمنظمة."
+      ]
+    };
+
+    // تعيين الشعار والتاريخ
+    document.getElementById("navAvatar").src = Z_LOGO_SVG;
+    document.getElementById("heroAvatar").src = Z_LOGO_SVG;
+    document.getElementById("footerDate").textContent = `آخر تحديث: ${new Date().toLocaleDateString('ar-SA')}`;
+
+    // تعبئة روابط التواصل
+    const linksContainer = document.getElementById("linksContainer");
+    CONFIG.socials.forEach(item => {
+      linksContainer.innerHTML += `
+        <a href="${item.url}" target="_blank" class="link-card">
+          <div class="link-icon" style="background:${item.bg}; color:${item.color};">${item.icon}</div>
+          <div class="link-info">
+            <span class="link-title">${item.title}</span>
+            <span class="link-handle">${item.handle}</span>
+          </div>
+        </a>
+      `;
+    });
+
+    // تعبئة الألعاب والفقرات
+    const gamesContainer = document.getElementById("gamesContainer");
+    CONFIG.games.forEach(game => {
+      gamesContainer.innerHTML += `
+        <div class="game-card" style="background:${game.gradient};">
+          <div class="game-badge">${game.badge}</div>
+          <div class="game-meta">
+            <div class="game-name">${game.name}</div>
+            <div class="game-genre">${game.genre}</div>
+          </div>
+        </div>
+      `;
+    });
+
+    // بناء قائمة الأعضاء الموحدة مع رتبهم
+    const membersMap = new Map();
+    const roleOrder = ["supporter", "mod", "founder", "vip", "og"];
+    const roleMeta = {
+      supporter: { label: "💛 داعم", cls: "chip-supporter" },
+      mod: { label: "مشرف", cls: "chip-mod" },
+      founder: { label: "مؤسس", cls: "chip-founder" },
+      vip: { label: "VIP", cls: "chip-vip" },
+      og: { label: "OG", cls: "chip-og" }
+    };
+
+    function registerRole(list, roleKey) {
+      list.forEach(username => {
+        const key = username.toLowerCase().replace(/_/g, "");
+        if (!membersMap.has(key)) {
+          membersMap.set(key, { username, roles: [] });
+        }
+        const entry = membersMap.get(key);
+        if (!entry.roles.includes(roleKey)) {
+          entry.roles.push(roleKey);
+        }
+      });
+    }
+
+    registerRole(CONFIG.team.mods, "mod");
+    registerRole(CONFIG.team.founders, "founder");
+    registerRole(CONFIG.team.vips, "vip");
+    registerRole(CONFIG.team.ogs, "og");
+    registerRole(CONFIG.team.supporters, "supporter");
+
+    const allMembers = Array.from(membersMap.values()).sort((a, b) => {
+      const aSup = a.roles.includes("supporter") ? 0 : 1;
+      const bSup = b.roles.includes("supporter") ? 0 : 1;
+      return aSup - bSup;
+    });
+
+    const avatarCache = {};
+
+    function renderMembers(filter = "all") {
+      const container = document.getElementById("membersContainer");
+      const filtered = filter === "all"
+        ? allMembers
+        : allMembers.filter(m => m.roles.includes(filter));
+
+      container.innerHTML = filtered.map(member => {
+        const initial = member.username.replace(/[^a-zA-Z0-9]/g, '').charAt(0).toUpperCase() || "Z";
+        const cachedPic = avatarCache[member.username.toLowerCase()];
+        const avatarHtml = cachedPic
+          ? `<img src="${cachedPic}" alt="${member.username}">`
+          : initial;
+
+        const badgesHtml = [...member.roles]
+          .sort((a, b) => roleOrder.indexOf(a) - roleOrder.indexOf(b))
+          .map(r => `<span class="role-chip ${roleMeta[r].cls}">${roleMeta[r].label}</span>`)
+          .join("");
+
+        return `
+          <a href="https://kick.com/${member.username}" target="_blank" class="member-card">
+            <div class="member-avatar" data-user="${member.username.toLowerCase()}">${avatarHtml}</div>
+            <div class="member-info">
+              <div class="member-name">${member.username}</div>
+              <div class="member-badges">${badgesHtml}</div>
+            </div>
+          </a>
+        `;
+      }).join("");
+    }
+
+    // تفعيل أزرار الفلترة
+    document.querySelectorAll(".role-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".role-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMembers(btn.dataset.filter);
+      });
+    });
+
+    renderMembers("all");
+
+    // محاولة جلب صور البروفايل للأعضاء من Kick في الخلفية
+    async function hydrateMemberAvatars() {
+      for (const member of allMembers) {
+        try {
+          const res = await fetch(`https://kick.com/api/v2/channels/${member.username}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data.user && data.user.profile_pic) {
+              const key = member.username.toLowerCase();
+              avatarCache[key] = data.user.profile_pic;
+              document.querySelectorAll(`.member-avatar[data-user="${key}"]`).forEach(el => {
+                el.innerHTML = `<img src="${data.user.profile_pic}" alt="${member.username}">`;
+              });
+            }
+          }
+        } catch (e) {}
+      }
+    }
+
+    // تعبئة القوانين
+    const rulesContainer = document.getElementById("rulesContainer");
+    CONFIG.rules.forEach((rule, idx) => {
+      rulesContainer.innerHTML += `
+        <div class="rule-item">
+          <span class="rule-num">${idx + 1}</span>
+          <span>${rule}</span>
+        </div>
+      `;
+    });
+
+    // جلب حالة البث والكليبات وصورة القناة من Kick تلقائياً
+    async function loadKickData() {
+      const clipsContainer = document.getElementById("clipsContainer");
+      try {
+        const res = await fetch(`https://kick.com/api/v2/channels/${CONFIG.kickUsername}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.user && data.user.profile_pic) {
+            document.getElementById("heroAvatar").src = data.user.profile_pic;
+            document.getElementById("navAvatar").src = data.user.profile_pic;
+          }
+          if (data.livestream) {
+            document.getElementById("liveStatusPill").classList.add("live");
+            document.getElementById("liveStatusText").textContent = "مباشر الآن";
+          }
+        }
+
+        const clipsRes = await fetch(`https://kick.com/api/v2/channels/${CONFIG.kickUsername}/clips`);
+        if (clipsRes.ok) {
+          const clipsData = await clipsRes.json();
+          const clips = (clipsData.clips || []).slice(0, 4);
+          if (clips.length > 0) {
+            clipsContainer.innerHTML = clips.map(clip => {
+              const mins = Math.floor(clip.duration / 60);
+              const secs = String(clip.duration % 60).padStart(2, '0');
+              return `
+                <a href="https://kick.com/${CONFIG.kickUsername}/clips/${clip.id}" target="_blank" class="clip-card">
+                  <div class="clip-thumb">
+                    <img src="${clip.thumbnail_url}" alt="${clip.title}">
+                    <span class="clip-duration">${mins}:${secs}</span>
+                    <span class="clip-platform">Kick</span>
+                    <div class="clip-play">▶</div>
+                  </div>
+                  <div class="clip-body">
+                    <div class="clip-title">${clip.title}</div>
+                    <div class="clip-stats">${clip.view_count} مشاهدة</div>
+                  </div>
+                </a>
+              `;
+            }).join("");
+            return;
+          }
+        }
+      } catch (e) {}
+
+      // عرض افتراضي في حال عدم وجود كليبات منشورة بعد
+      clipsContainer.innerHTML = `
+        <a href="https://kick.com/${CONFIG.kickUsername}/clips" target="_blank" class="clip-card">
+          <div class="clip-thumb" style="display:grid;place-items:center;background:linear-gradient(135deg,#0f172a,#1e293b);">
+            <span class="clip-duration">Kick</span>
+            <span class="clip-platform">zlxvn</span>
+            <div class="clip-play">▶</div>
+          </div>
+          <div class="clip-body">
+            <div class="clip-title">شاهد أحدث اللقطات والكليبات على قناتي</div>
+            <div class="clip-stats">تتحدث تلقائياً عند نشر كليبات جديدة في Kick</div>
+          </div>
+        </a>
+      `;
+    }
+
+    // جلب عدد المتصلين في الديسكورد
+    async function loadDiscordStats() {
+      if (!CONFIG.discordServerId) return;
+      try {
+        const res = await fetch(`https://discord.com/api/guilds/${CONFIG.discordServerId}/widget.json`);
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.presence_count === "number") {
+            document.getElementById("discordOnlineText").textContent = `${data.presence_count} متصل الحين في الديسكورد`;
+          }
+        }
+      } catch (e) {}
+    }
+
+    loadKickData();
+    loadDiscordStats();
+    hydrateMemberAvatars();
+  </script>
+</body>
 </html>
