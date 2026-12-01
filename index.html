@@ -1289,6 +1289,8 @@
 
     const CONFIG = {
       kickUsername: "zlxvn",
+      // ضع عدد متابعينك الحالي هنا (مثلاً: 500) ليظهر فوراً كاحتياط إذا حظرت حماية Kick الاتصال الخارجي
+      fallbackFollowers: null,
       discordServerId: "726062603176116295",
 
       socials: [
@@ -1397,6 +1399,40 @@
     document.getElementById("navAvatar").src = Z_LOGO_SVG;
     document.getElementById("heroAvatar").src = Z_LOGO_SVG;
     document.getElementById("footerDate").textContent = `آخر تحديث: ${new Date().toLocaleDateString('ar-SA')}`;
+
+    // عرض الرقم الاحتياطي إن وجد
+    if (typeof CONFIG.fallbackFollowers === "number" && CONFIG.fallbackFollowers > 0) {
+      document.getElementById("followerCountText").textContent = `${CONFIG.fallbackFollowers.toLocaleString('en-US')} متابع على Kick`;
+    }
+
+    // دالة مساعدة لتجربة عدة مسارات لتجاوز حظر CORS من Kick
+    async function fetchKickJson(endpointPath) {
+      const targetV2 = `https://kick.com/api/v2/${endpointPath}`;
+      const targetV1 = `https://kick.com/api/v1/${endpointPath}`;
+      const urls = [
+        targetV2,
+        targetV1,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetV2)}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetV2)}`,
+        `https://corsproxy.io/?${encodeURIComponent(targetV2)}`
+      ];
+
+      for (const url of urls) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 4500);
+          const res = await fetch(url, { signal: controller.signal });
+          clearTimeout(timer);
+          if (res.ok) {
+            const json = await res.json();
+            if (json && (json.id || json.slug || json.clips || json.user)) {
+              return json;
+            }
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
 
     // زر نسخ ومشاركة الرابط
     document.getElementById("shareBtn").addEventListener("click", async () => {
@@ -1540,19 +1576,14 @@
     // جلب صور البروفايل للأعضاء من Kick في الخلفية
     async function hydrateMemberAvatars() {
       for (const member of allMembers) {
-        try {
-          const res = await fetch(`https://kick.com/api/v2/channels/${member.username}`);
-          if (res.ok) {
-            const data = await res.json();
-            if (data.user && data.user.profile_pic) {
-              const key = member.username.toLowerCase();
-              avatarCache[key] = data.user.profile_pic;
-              document.querySelectorAll(`.member-avatar[data-user="${key}"]`).forEach(el => {
-                el.innerHTML = `<img src="${data.user.profile_pic}" alt="${member.username}">`;
-              });
-            }
-          }
-        } catch (e) {}
+        const data = await fetchKickJson(`channels/${member.username}`);
+        if (data && data.user && data.user.profile_pic) {
+          const key = member.username.toLowerCase();
+          avatarCache[key] = data.user.profile_pic;
+          document.querySelectorAll(`.member-avatar[data-user="${key}"]`).forEach(el => {
+            el.innerHTML = `<img src="${data.user.profile_pic}" alt="${member.username}">`;
+          });
+        }
       }
     }
 
@@ -1570,79 +1601,74 @@
     // جلب حالة البث + عدّاد المتابعين + مشغل البث المباشر + الكليبات من Kick
     async function loadKickData() {
       const clipsContainer = document.getElementById("clipsContainer");
-      try {
-        const res = await fetch(`https://kick.com/api/v2/channels/${CONFIG.kickUsername}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data.user && data.user.profile_pic) {
-            document.getElementById("heroAvatar").src = data.user.profile_pic;
-            document.getElementById("navAvatar").src = data.user.profile_pic;
-          }
+      const data = await fetchKickJson(`channels/${CONFIG.kickUsername}`);
 
-          const followers = data.followers_count ?? data.followersCount;
-          if (typeof followers === "number") {
-            document.getElementById("followerCountText").textContent = `${followers.toLocaleString('en-US')} متابع على Kick`;
-          }
-
-          if (data.livestream) {
-            document.getElementById("liveStatusPill").classList.add("live");
-            document.getElementById("liveStatusText").textContent = "مباشر الآن";
-
-            const embedBox = document.getElementById("liveEmbedSection");
-            const iframe = document.getElementById("kickLiveIframe");
-            embedBox.style.display = "block";
-            iframe.src = `https://player.kick.com/${CONFIG.kickUsername}?autoplay=true&muted=true`;
-
-            if (data.livestream.session_title) {
-              document.getElementById("liveStreamTitle").textContent = `🔴 ${data.livestream.session_title}`;
-            }
-            if (typeof data.livestream.viewer_count === "number") {
-              document.getElementById("liveViewersCount").textContent = `${data.livestream.viewer_count} مشاهد`;
-            }
-          }
+      if (data) {
+        if (data.user && data.user.profile_pic) {
+          document.getElementById("heroAvatar").src = data.user.profile_pic;
+          document.getElementById("navAvatar").src = data.user.profile_pic;
         }
 
-        const clipsRes = await fetch(`https://kick.com/api/v2/channels/${CONFIG.kickUsername}/clips`);
-        if (clipsRes.ok) {
-          const clipsData = await clipsRes.json();
-          const clips = (clipsData.clips || []).slice(0, 4);
-          if (clips.length > 0) {
-            clipsContainer.innerHTML = clips.map(clip => {
-              const mins = Math.floor(clip.duration / 60);
-              const secs = String(clip.duration % 60).padStart(2, '0');
-              return `
-                <a href="https://kick.com/${CONFIG.kickUsername}/clips/${clip.id}" target="_blank" class="clip-card">
-                  <div class="clip-thumb">
-                    <img src="${clip.thumbnail_url}" alt="${clip.title}">
-                    <span class="clip-duration">${mins}:${secs}</span>
-                    <span class="clip-platform">Kick</span>
-                    <div class="clip-play">▶</div>
-                  </div>
-                  <div class="clip-body">
-                    <div class="clip-title">${clip.title}</div>
-                    <div class="clip-stats">${clip.view_count} مشاهدة</div>
-                  </div>
-                </a>
-              `;
-            }).join("");
-            return;
+        const followers = data.followers_count ?? data.followersCount;
+        if (typeof followers === "number") {
+          document.getElementById("followerCountText").textContent = `${followers.toLocaleString('en-US')} متابع على Kick`;
+        }
+
+        if (data.livestream) {
+          document.getElementById("liveStatusPill").classList.add("live");
+          document.getElementById("liveStatusText").textContent = "مباشر الآن";
+
+          const embedBox = document.getElementById("liveEmbedSection");
+          const iframe = document.getElementById("kickLiveIframe");
+          embedBox.style.display = "block";
+          iframe.src = `https://player.kick.com/${CONFIG.kickUsername}?autoplay=true&muted=true`;
+
+          if (data.livestream.session_title) {
+            document.getElementById("liveStreamTitle").textContent = `🔴 ${data.livestream.session_title}`;
+          }
+          if (typeof data.livestream.viewer_count === "number") {
+            document.getElementById("liveViewersCount").textContent = `${data.livestream.viewer_count} مشاهد`;
           }
         }
-      } catch (e) {}
+      }
 
-      clipsContainer.innerHTML = `
-        <a href="https://kick.com/${CONFIG.kickUsername}/clips" target="_blank" class="clip-card">
-          <div class="clip-thumb" style="display:grid;place-items:center;background:linear-gradient(135deg,#0f172a,#1e293b);">
-            <span class="clip-duration">Kick</span>
-            <span class="clip-platform">zlxvn</span>
-            <div class="clip-play">▶</div>
-          </div>
-          <div class="clip-body">
-            <div class="clip-title">شاهد أحدث اللقطات والكليبات على قناتي</div>
-            <div class="clip-stats">تتحدث تلقائياً عند نشر كليبات جديدة في Kick</div>
-          </div>
-        </a>
-      `;
+      const clipsData = await fetchKickJson(`channels/${CONFIG.kickUsername}/clips`);
+      const clips = clipsData && clipsData.clips ? clipsData.clips.slice(0, 4) : [];
+
+      if (clips.length > 0) {
+        clipsContainer.innerHTML = clips.map(clip => {
+          const mins = Math.floor(clip.duration / 60);
+          const secs = String(clip.duration % 60).padStart(2, '0');
+          return `
+            <a href="https://kick.com/${CONFIG.kickUsername}/clips/${clip.id}" target="_blank" class="clip-card">
+              <div class="clip-thumb">
+                <img src="${clip.thumbnail_url}" alt="${clip.title}">
+                <span class="clip-duration">${mins}:${secs}</span>
+                <span class="clip-platform">Kick</span>
+                <div class="clip-play">▶</div>
+              </div>
+              <div class="clip-body">
+                <div class="clip-title">${clip.title}</div>
+                <div class="clip-stats">${clip.view_count} مشاهدة</div>
+              </div>
+            </a>
+          `;
+        }).join("");
+      } else {
+        clipsContainer.innerHTML = `
+          <a href="https://kick.com/${CONFIG.kickUsername}/clips" target="_blank" class="clip-card">
+            <div class="clip-thumb" style="display:grid;place-items:center;background:linear-gradient(135deg,#0f172a,#1e293b);">
+              <span class="clip-duration">Kick</span>
+              <span class="clip-platform">zlxvn</span>
+              <div class="clip-play">▶</div>
+            </div>
+            <div class="clip-body">
+              <div class="clip-title">شاهد أحدث اللقطات والكليبات على قناتي</div>
+              <div class="clip-stats">تتحدث تلقائياً عند نشر كليبات جديدة في Kick</div>
+            </div>
+          </a>
+        `;
+      }
     }
 
     // جلب عدد المتصلين في الديسكورد
