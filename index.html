@@ -22,6 +22,10 @@
       --accent-cyan: #06b6d4;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -42,10 +46,21 @@
       overflow-x: hidden;
     }
 
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
     .container {
+      position: relative;
+      z-index: 1;
       max-width: 520px;
       margin: 0 auto;
-      padding: 16px 18px 48px;
+      padding: 16px 18px 96px;
     }
 
     /* Top Bar */
@@ -54,6 +69,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 8px 0 24px;
+      gap: 8px;
     }
 
     .brand {
@@ -83,15 +99,42 @@
       object-fit: cover;
     }
 
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .share-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+      transform: translateY(-1px);
+    }
+
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: #cbd5e1;
       backdrop-filter: blur(10px);
@@ -124,13 +167,13 @@
     /* Hero Section */
     .hero {
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
 
     .avatar-wrap {
       width: 128px;
       height: 128px;
-      margin: 0 auto 16px;
+      margin: 0 auto 14px;
       border-radius: 50%;
       padding: 4px;
       background: linear-gradient(135deg, #22d3ee, #2563eb);
@@ -150,8 +193,22 @@
       font-size: 2.45rem;
       font-weight: 900;
       letter-spacing: 1px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       line-height: 1.2;
+    }
+
+    .follower-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(83, 252, 24, 0.1);
+      border: 1px solid rgba(83, 252, 24, 0.25);
+      color: #86efac;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 12px;
     }
 
     .hero p {
@@ -204,9 +261,62 @@
       background: rgba(255, 255, 255, 0.11);
     }
 
+    /* Auto Live Embed Box */
+    .live-embed-box {
+      display: none;
+      margin-bottom: 34px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(83, 252, 24, 0.4);
+      box-shadow: 0 12px 32px rgba(83, 252, 24, 0.12);
+      backdrop-filter: blur(14px);
+    }
+
+    .live-embed-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 15px;
+      background: rgba(83, 252, 24, 0.1);
+      border-bottom: 1px solid rgba(83, 252, 24, 0.2);
+      gap: 10px;
+    }
+
+    .live-embed-title {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .live-viewers {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #86efac;
+      flex-shrink: 0;
+    }
+
+    .live-frame-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      background: #000;
+    }
+
+    .live-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
     /* Section Headers */
     .section {
       margin-bottom: 36px;
+      scroll-margin-top: 20px;
     }
 
     .section-head {
@@ -297,6 +407,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
+      margin-bottom: 12px;
     }
 
     .game-card {
@@ -345,6 +456,49 @@
     .game-genre {
       font-size: 0.78rem;
       color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* Suggestion Card */
+    .suggest-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.14) 0%, rgba(37, 99, 235, 0.16) 100%);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .suggest-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.55);
+    }
+
+    .suggest-text h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .suggest-text p {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .suggest-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(34, 211, 238, 0.18);
+      color: #67e8f9;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      flex-shrink: 0;
     }
 
     /* Clips Section */
@@ -667,6 +821,96 @@
       border: 1px solid rgba(83, 252, 24, 0.32);
     }
 
+    /* PC Specs & Gear Accordion */
+    .gear-accordion {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+    }
+
+    .gear-toggle {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: #fff;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .gear-toggle-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .gear-toggle-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(6, 182, 212, 0.15);
+      color: #22d3ee;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .gear-chevron {
+      color: var(--text-muted);
+      font-weight: 900;
+      transition: transform 0.25s ease;
+    }
+
+    .gear-accordion.open .gear-chevron {
+      transform: rotate(180deg);
+    }
+
+    .gear-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .gear-accordion.open .gear-body {
+      display: block;
+      padding-top: 14px;
+    }
+
+    .gear-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gear-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.85rem;
+    }
+
+    .gear-label {
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .gear-val {
+      font-weight: 800;
+      color: #fff;
+      direction: ltr;
+      text-align: left;
+    }
+
     /* Rules Section */
     .rules-box {
       background: rgba(15, 23, 42, 0.55);
@@ -748,9 +992,82 @@
       opacity: 0.65;
       margin-top: 4px;
     }
+
+    /* Floating Bottom Navigation */
+    .floating-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(10, 18, 40, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      max-width: calc(100vw - 24px);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .floating-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .floating-nav a {
+      text-decoration: none;
+      color: #cbd5e1;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .floating-nav a:hover,
+    .floating-nav a.active {
+      background: rgba(37, 99, 235, 0.35);
+      color: #fff;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translate(-50%, -20px);
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: #67e8f9;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
   </style>
 </head>
 <body>
+
+  <!-- Interactive Ambient Particles -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Copy Notification Toast -->
+  <div class="toast" id="toastMsg">✅ تم نسخ رابط الموقع!</div>
 
   <div class="container">
     <!-- Top Bar -->
@@ -761,9 +1078,15 @@
         </div>
         <span>zlxvn</span>
       </div>
-      <div class="status-pill" id="liveStatusPill">
-        <span class="status-dot"></span>
-        <span id="liveStatusText">أوفلاين حالياً</span>
+      <div class="topbar-actions">
+        <button class="share-btn" id="shareBtn" title="نسخ رابط الموقع">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          <span>مشاركة</span>
+        </button>
+        <div class="status-pill" id="liveStatusPill">
+          <span class="status-dot"></span>
+          <span id="liveStatusText">أوفلاين حالياً</span>
+        </div>
       </div>
     </header>
 
@@ -773,6 +1096,10 @@
         <img id="heroAvatar" src="" alt="zlxvn">
       </div>
       <h1>zlxvn</h1>
+      <div class="follower-badge" id="followerBadge">
+        <span>⚡</span>
+        <span id="followerCountText">ستريمر رسمي على Kick</span>
+      </div>
       <p>اهلا انا زياد .. ستريمر صاعد هدفي أسعدك و أبث العاب منوعة حياكم الله جميعاً . تشرفوني بالفولو</p>
       <div class="hero-actions">
         <a href="https://kick.com/zlxvn" target="_blank" class="btn btn-primary">قناتي على Kick</a>
@@ -780,8 +1107,19 @@
       </div>
     </section>
 
+    <!-- Auto Live Embed (يظهر تلقائياً عند بدء البث فقط) -->
+    <section class="live-embed-box" id="liveEmbedSection">
+      <div class="live-embed-header">
+        <div class="live-embed-title" id="liveStreamTitle">🔴 البث المباشر شغال الحين!</div>
+        <div class="live-viewers" id="liveViewersCount">مباشر</div>
+      </div>
+      <div class="live-frame-wrap">
+        <iframe id="kickLiveIframe" src="" allowfullscreen></iframe>
+      </div>
+    </section>
+
     <!-- Social Links -->
-    <section class="section">
+    <section class="section" id="linksSection">
       <div class="section-head">
         <div class="section-title-row">
           <h2>حساباتي</h2>
@@ -792,8 +1130,8 @@
       <div class="links-list" id="linksContainer"></div>
     </section>
 
-    <!-- Games & Content -->
-    <section class="section">
+    <!-- Games & Suggestion Box -->
+    <section class="section" id="gamesSection">
       <div class="section-head">
         <div class="section-title-row">
           <h2>وش ألعب</h2>
@@ -802,10 +1140,18 @@
         <p class="section-sub">الألعاب والفقرات اللي تشوفها في بثوثي</p>
       </div>
       <div class="games-grid" id="gamesContainer"></div>
+
+      <a href="https://discord.gg/ZD24742KuB" target="_blank" class="suggest-card">
+        <div class="suggest-text">
+          <h3>💡 عندك فكرة أو لقطة للاستديو التحليلي؟</h3>
+          <p>شاركنا اقتراحك لأحداث قراند أو لعبة جديدة نلعبها في البث الجاي</p>
+        </div>
+        <div class="suggest-arrow">←</div>
+      </a>
     </section>
 
     <!-- Clips -->
-    <section class="section">
+    <section class="section" id="clipsSection">
       <div class="section-head">
         <div class="section-title-row">
           <h2>الكليبات</h2>
@@ -821,7 +1167,7 @@
     </section>
 
     <!-- Community -->
-    <section class="section">
+    <section class="section" id="communitySection">
       <div class="section-head">
         <div class="section-title-row">
           <h2>انضم للمجتمع</h2>
@@ -850,7 +1196,7 @@
     </section>
 
     <!-- Team & VIPs -->
-    <section class="section">
+    <section class="section" id="teamSection">
       <div class="section-head">
         <div class="section-title-row">
           <h2>طاقم وأبطال القناة</h2>
@@ -871,8 +1217,27 @@
       <div class="members-grid" id="membersContainer"></div>
     </section>
 
+    <!-- PC Specs & Gear -->
+    <section class="section" id="gearSection">
+      <div class="gear-accordion" id="gearAccordion">
+        <button class="gear-toggle" id="gearToggleBtn" type="button">
+          <div class="gear-toggle-info">
+            <div class="gear-toggle-icon">🖥️</div>
+            <div>
+              <div style="font-weight:900; font-size:1.05rem;">مواصفات الجهاز</div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">اضغط لعرض مواصفات البي سي</div>
+            </div>
+          </div>
+          <span class="gear-chevron">▼</span>
+        </button>
+        <div class="gear-body">
+          <div class="gear-list" id="gearContainer"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Rules -->
-    <section class="section">
+    <section class="section" id="rulesSection">
       <div class="rules-box">
         <div class="rules-header">
           <h2>القوانين</h2>
@@ -889,6 +1254,16 @@
       <div class="sub-date" id="footerDate"></div>
     </footer>
   </div>
+
+  <!-- Floating Bottom Nav -->
+  <nav class="floating-nav" id="floatingNav">
+    <a href="#linksSection">حساباتي</a>
+    <a href="#gamesSection">الألعاب</a>
+    <a href="#clipsSection">الكليبات</a>
+    <a href="#teamSection">الأبطال</a>
+    <a href="#gearSection">الجهاز</a>
+    <a href="#rulesSection">القوانين</a>
+  </nav>
 
   <script>
     // شعار zlxvn المخصص (Z سماوي على خلفية داكنة)
@@ -978,10 +1353,16 @@
         }
       ],
 
-      // قوائم طاقم وأبطال القناة
+      gear: [
+        { label: "المعالج (CPU)", value: "Intel Core i5-12400" },
+        { label: "كرت الشاشة (GPU)", value: "NVIDIA GeForce RTX 5060" },
+        { label: "الرامات (RAM)", value: "16GB" },
+        { label: "التخزين (Storage)", value: "1TB" }
+      ],
+
       team: {
         supporters: [
-          "nba_nader", "Mjeedwarg", "Haenmo", "F5R"
+          "NBA", "Mjeedwarg", "Haenmo", "F5R"
         ],
         mods: [
           "yrs1122", "vArkoun", "iiiJoud", "1_imx", "Fashrw",
@@ -1017,6 +1398,24 @@
     document.getElementById("heroAvatar").src = Z_LOGO_SVG;
     document.getElementById("footerDate").textContent = `آخر تحديث: ${new Date().toLocaleDateString('ar-SA')}`;
 
+    // زر نسخ ومشاركة الرابط
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const url = window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch (e) {
+        const tmp = document.createElement("input");
+        tmp.value = url;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+      }
+      const toast = document.getElementById("toastMsg");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2500);
+    });
+
     // تعبئة روابط التواصل
     const linksContainer = document.getElementById("linksContainer");
     CONFIG.socials.forEach(item => {
@@ -1043,6 +1442,21 @@
           </div>
         </div>
       `;
+    });
+
+    // تعبئة مواصفات الجهاز وتفعيل الفتح والإغلاق
+    const gearContainer = document.getElementById("gearContainer");
+    CONFIG.gear.forEach(item => {
+      gearContainer.innerHTML += `
+        <div class="gear-item">
+          <span class="gear-label">${item.label}</span>
+          <span class="gear-val">${item.value}</span>
+        </div>
+      `;
+    });
+
+    document.getElementById("gearToggleBtn").addEventListener("click", () => {
+      document.getElementById("gearAccordion").classList.toggle("open");
     });
 
     // بناء قائمة الأعضاء الموحدة مع رتبهم
@@ -1113,7 +1527,6 @@
       }).join("");
     }
 
-    // تفعيل أزرار الفلترة
     document.querySelectorAll(".role-tab").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".role-tab").forEach(b => b.classList.remove("active"));
@@ -1124,7 +1537,7 @@
 
     renderMembers("all");
 
-    // محاولة جلب صور البروفايل للأعضاء من Kick في الخلفية
+    // جلب صور البروفايل للأعضاء من Kick في الخلفية
     async function hydrateMemberAvatars() {
       for (const member of allMembers) {
         try {
@@ -1154,7 +1567,7 @@
       `;
     });
 
-    // جلب حالة البث والكليبات وصورة القناة من Kick تلقائياً
+    // جلب حالة البث + عدّاد المتابعين + مشغل البث المباشر + الكليبات من Kick
     async function loadKickData() {
       const clipsContainer = document.getElementById("clipsContainer");
       try {
@@ -1165,9 +1578,27 @@
             document.getElementById("heroAvatar").src = data.user.profile_pic;
             document.getElementById("navAvatar").src = data.user.profile_pic;
           }
+
+          const followers = data.followers_count ?? data.followersCount;
+          if (typeof followers === "number") {
+            document.getElementById("followerCountText").textContent = `${followers.toLocaleString('en-US')} متابع على Kick`;
+          }
+
           if (data.livestream) {
             document.getElementById("liveStatusPill").classList.add("live");
             document.getElementById("liveStatusText").textContent = "مباشر الآن";
+
+            const embedBox = document.getElementById("liveEmbedSection");
+            const iframe = document.getElementById("kickLiveIframe");
+            embedBox.style.display = "block";
+            iframe.src = `https://player.kick.com/${CONFIG.kickUsername}?autoplay=true&muted=true`;
+
+            if (data.livestream.session_title) {
+              document.getElementById("liveStreamTitle").textContent = `🔴 ${data.livestream.session_title}`;
+            }
+            if (typeof data.livestream.viewer_count === "number") {
+              document.getElementById("liveViewersCount").textContent = `${data.livestream.viewer_count} مشاهد`;
+            }
           }
         }
 
@@ -1199,7 +1630,6 @@
         }
       } catch (e) {}
 
-      // عرض افتراضي في حال عدم وجود كليبات منشورة بعد
       clipsContainer.innerHTML = `
         <a href="https://kick.com/${CONFIG.kickUsername}/clips" target="_blank" class="clip-card">
           <div class="clip-thumb" style="display:grid;place-items:center;background:linear-gradient(135deg,#0f172a,#1e293b);">
@@ -1228,6 +1658,68 @@
         }
       } catch (e) {}
     }
+
+    // تفعيل التحديد التلقائي في شريط التنقل السفلي
+    const navLinks = document.querySelectorAll("#floatingNav a");
+    const sections = Array.from(navLinks).map(a => document.querySelector(a.getAttribute("href")));
+
+    window.addEventListener("scroll", () => {
+      const scrollPos = window.scrollY + 220;
+      sections.forEach((sec, i) => {
+        if (!sec) return;
+        if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+          navLinks.forEach(l => l.classList.remove("active"));
+          navLinks[i].classList.add("active");
+        }
+      });
+    }, { passive: true });
+
+    // خلفية جزيئات سماوية هادئة
+    (function initParticles() {
+      const canvas = document.getElementById("bgCanvas");
+      const ctx = canvas.getContext("2d");
+      let w, h, particles;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+
+      function create() {
+        const count = Math.min(34, Math.floor((w * h) / 28000));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.8 + 0.6,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: (Math.random() - 0.5) * 0.25,
+          alpha: Math.random() * 0.35 + 0.12
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = w;
+          if (p.x > w) p.x = 0;
+          if (p.y < 0) p.y = h;
+          if (p.y > h) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(34, 211, 238, ${p.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      create();
+      draw();
+      window.addEventListener("resize", () => { resize(); create(); });
+    })();
 
     loadKickData();
     loadDiscordStats();
